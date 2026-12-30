@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#32170f" />
+  <meta name="description" content="Curadelle — thoughtful gift curation and corporate events planning. The Excellence Standard." />
+  <title>Curadelle — The Excellence Standard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --espresso: #32170f;
+      --brown: #512616;
+      --brown-2: #71391e;
+      --gold: #c89a4b;
+      --gold-light: #e5c47e;
+      --cream: #f7f0e4;
+      --paper: #fffaf1;
+      --ink: #24150f;
+      --muted: #806c5d;
+      --line: rgba(80, 48, 29, .17);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .announcement { background: var(--espresso); color: var(--gold-light); text-align: center; padding: 10px 18px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,250,241,.93); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1240px; margin: auto; padding: 18px 5vw; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--espresso); }
+    .brand-mark { width: 39px; height: 39px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 19px; color: var(--gold); position: relative; }
+    .brand-mark:after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(200,154,75,.55); border-radius: 50%; }
+    .brand-name { font-family: var(--serif); font-size: 23px; letter-spacing: .02em; }
+    .nav-links { display: flex; gap: 30px; align-items: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #6e5545; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta, .button { display: inline-flex; justify-content: center; align-items: center; background: var(--espresso); color: var(--cream); padding: 14px 21px; border: 1px solid var(--espresso); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; transition: .3s ease; cursor: pointer; }
+    .nav-cta:hover, .button:hover { background: var(--gold); border-color: var(--gold); color: var(--espresso); transform: translateY(-2px); }
+    .menu-toggle { display: none; border: 0; background: none; color: var(--espresso); font-size: 25px; }
+    .hero { min-height: 690px; background: var(--espresso); color: var(--cream); position: relative; overflow: hidden; display: flex; align-items: center; }
+    .hero:before { content: ""; position: absolute; width: 620px; height: 620px; border: 1px solid rgba(222,184,112,.2); border-radius: 50%; right: -130px; top: 30px; box-shadow: 0 0 0 45px rgba(222,184,112,.025), 0 0 0 95px rgba(222,184,112,.02); }
+    .hero:after { content: ""; position: absolute; width: 440px; height: 440px; border: 1px solid rgba(222,184,112,.2); border-radius: 50%; right: -40px; top: 120px; }
+    .hero-inner { width: 100%; max-width: 1240px; padding: 105px 5vw 115px; margin: auto; position: relative; z-index: 1; }
+    .eyebrow { color: var(--gold-light); font-size: 10px; letter-spacing: .28em; text-transform: uppercase; display: flex; align-items: center; gap: 13px; }
+    .eyebrow:before { content: ""; height: 1px; width: 35px; background: var(--gold); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 720px; font: 500 clamp(52px, 7.3vw, 94px)/1.05 var(--serif); letter-spacing: -.045em; margin: 28px 0; }
+    h1 em { color: var(--gold-light); font-weight: 400; }
+    .hero-copy { max-width: 465px; color: #d5c4b3; font-size: 14px; line-height: 1.9; }
+    .hero-actions { display: flex; align-items: center; gap: 25px; margin-top: 35px; flex-wrap: wrap; }
+    .button.gold { background: var(--gold); color: var(--espresso); border-color: var(--gold); }
+    .button.gold:hover { background: var(--cream); border-color: var(--cream); }
+    .text-link { color: var(--gold-light); font-size: 10px; text-transform: uppercase; letter-spacing: .16em; border-bottom: 1px solid rgba(229,196,126,.5); padding-bottom: 7px; }
+    .hero-note { position: absolute; right: 7vw; bottom: 65px; color: rgba(229,196,126,.8); font: italic 17px var(--serif); writing-mode: vertical-rl; letter-spacing: .12em; }
+    .hero-seal { position: absolute; right: 14%; top: 50%; transform: translateY(-45%); width: 285px; height: 285px; border: 1px solid rgba(229,196,126,.55); border-radius: 50%; display: grid; place-items: center; text-align: center; color: var(--gold-light); }
+    .hero-seal:before { content: ""; position: absolute; inset: 13px; border: 1px solid rgba(229,196,126,.35); border-radius: 50%; }
+    .hero-seal strong { display: block; font: 42px var(--serif); }
+    .hero-seal span { font-size: 8px; letter-spacing: .25em; text-transform: uppercase; }
+    .section { padding: 105px 5vw; }
+    .container { max-width: 1120px; margin: auto; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin-bottom: 45px; }
+    .section-kicker { color: #a47735; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 17px; }
+    h2 { font: 500 clamp(36px, 4.5vw, 57px)/1.12 var(--serif); letter-spacing: -.035em; color: var(--espresso); margin-bottom: 0; }
+    .section-intro { max-width: 390px; color: var(--muted); font-size: 13px; line-height: 1.9; margin-bottom: 3px; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .editorial-panel { min-height: 450px; background: linear-gradient(145deg, #8b4c25, #4a2114 70%); color: var(--gold-light); padding: 50px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+    .editorial-panel:before { content: "C"; position: absolute; font: 360px/.8 var(--serif); right: -12px; bottom: -80px; opacity: .1; }
+    .editorial-panel small { letter-spacing: .2em; text-transform: uppercase; font-size: 9px; }
+    .editorial-panel blockquote { position: relative; z-index: 1; font: 35px/1.3 var(--serif); max-width: 360px; margin: 0; }
+    .intro-copy p { color: var(--muted); font-size: 14px; line-height: 2; margin: 25px 0 30px; }
+    .services { background: var(--cream); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .service-card { background: var(--paper); padding: 34px 28px 30px; min-height: 270px; border: 1px solid var(--line); transition: .35s; }
+    .service-card:hover { transform: translateY(-7px); box-shadow: 0 18px 45px rgba(54,28,14,.09); }
+    .service-number { color: var(--gold); font: 20px var(--serif); margin-bottom: 45px; }
+    .service-card h3 { color: var(--espresso); font: 25px/1.2 var(--serif); margin-bottom: 13px; }
+    .service-card p { color: var(--muted); font-size: 12px; line-height: 1.8; margin-bottom: 0; }
+    .signature { background: var(--espresso); color: var(--cream); }
+    .signature .section-kicker { color: var(--gold-light); }
+    .signature h2 { color: var(--cream); }
+    .signature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 75px; align-items: center; }
+    .product-art { min-height: 480px; background: linear-gradient(135deg,#d99b38,#f0c66d 48%,#a75d20); display: grid; place-items: center; position: relative; overflow: hidden; }
+    .product-art:before { content: ""; position: absolute; width: 340px; height: 340px; border: 1px solid rgba(92,43,18,.3); border-radius: 50%; }
+    .book { width: 205px; height: 290px; background: linear-gradient(110deg,#7d1d13,#b83b24 55%,#76190f); box-shadow: 18px 22px 35px rgba(53,24,12,.32); transform: rotate(-7deg); position: relative; display: flex; align-items: center; justify-content: center; color: #e7c47c; text-align: center; font: 26px/1.3 var(--serif); }
+    .book:before { content: ""; position: absolute; left: 12px; top: 0; bottom: 0; width: 3px; background: rgba(240,195,105,.65); }
+    .book:after { content: ""; position: absolute; right: -9px; top: 40%; width: 18px; height: 40px; background: var(--gold); }
+    .signature-copy p { color: #d3c0ae; font-size: 13px; line-height: 2; margin: 24px 0 30px; }
+    .signature-note { color: var(--gold-light); font: italic 16px var(--serif); margin-top: 20px; }
+    .process-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 35px; margin-top: 50px; }
+    .process-step { border-top: 1px solid var(--gold); padding-top: 20px; }
+    .process-step span { color: #ad7c37; font: 18px var(--serif); }
+    .process-step h3 { font: 22px var(--serif); color: var(--espresso); margin: 18px 0 10px; }
+    .process-step p { color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .quote-section { background: #efe3d1; text-align: center; }
+    .quote-section blockquote { max-width: 800px; margin: 25px auto; color: var(--espresso); font: 500 clamp(30px,4vw,48px)/1.35 var(--serif); }
+    .quote-section p { color: #92734d; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+    .contact { background: var(--brown); color: var(--cream); text-align: center; padding: 100px 5vw; }
+    .contact .section-kicker { color: var(--gold-light); }
+    .contact h2 { color: var(--cream); max-width: 700px; margin: auto; }
+    .contact p { color: #d4c0ae; font-size: 13px; line-height: 1.9; max-width: 470px; margin: 23px auto 30px; }
+    footer { background: var(--espresso); color: #c5ad96; padding: 27px 5vw; }
+    .footer-inner { max-width: 1120px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 10px; letter-spacing: .08em; }
+    .footer-brand { color: var(--gold-light); font: 22px var(--serif); }
+    .social { display: flex; gap: 20px; }
+    .social a:hover { color: var(--gold-light); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 800px) {
+      .nav { padding: 15px 6vw; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 69px; left: 0; right: 0; background: var(--paper); padding: 25px 6vw; flex-direction: column; align-items: flex-start; border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .hero { min-height: 650px; }
+      .hero-inner { padding-top: 85px; padding-bottom: 100px; }
+      .hero-seal { width: 150px; height: 150px; right: 7%; top: auto; bottom: 35px; transform: none; opacity: .55; }
+      .hero-seal strong { font-size: 25px; }
+      .hero-note { display: none; }
+      .section { padding: 75px 6vw; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 20px; }
+      .intro-grid, .signature-grid { grid-template-columns: 1fr; gap: 35px; }
+      .editorial-panel { min-height: 340px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 210px; }
+      .service-number { margin-bottom: 25px; }
+      .product-art { min-height: 370px; }
+      .process-grid { grid-template-columns: 1fr; gap: 25px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="announcement">Thoughtfully curated. Beautifully delivered.</div>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Curadelle home">
+        <span class="brand-mark">C</span><span class="brand-name">Curadelle</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#story">Our story</a>
+        <a href="#services">What we do</a>
+        <a href="#signature">Igbèsí Ayé</a>
+        <a href="#process">How it works</a>
+      </div>
+      <a class="nav-cta" href="https://www.instagram.com/curadelle_/" target="_blank" rel="noopener">Make an enquiry</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow">Curadelle · The Excellence Standard</div>
+        <h1>Make every gesture<br>feel <em>exceptional.</em></h1>
+        <p class="hero-copy">Thoughtful gift curation and considered event planning, brought together with care, creativity and an eye for the details that matter.</p>
+        <div class="hero-actions">
+          <a class="button gold" href="https://www.instagram.com/curadelle_/" target="_blank" rel="noopener">Explore Curadelle</a>
+          <a class="text-link" href="#services">Discover what we do</a>
+        </div>
+      </div>
+      <div class="hero-seal"><div><strong>C.</strong><span>The excellence standard</span></div></div>
+      <div class="hero-note">Thoughtfulness in every detail</div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="container intro-grid">
+        <div class="editorial-panel reveal">
+          <small>A little about Curadelle</small>
+          <blockquote>“The most meaningful experiences are remembered in the details.”</blockquote>
+          <small>Curadelle · The Excellence Standard</small>
+        </div>
+        <div class="intro-copy reveal">
+          <div class="section-kicker">A considered approach</div>
+          <h2>Thoughtful by nature. Exceptional by design.</h2>
+          <p>Curadelle brings intention to the art of gifting and the experience of bringing people together. From carefully curated gifts to corporate events planning, every detail deserves attention.</p>
+          <a class="button" href="https://www.instagram.com/curadelle_/" target="_blank" rel="noopener">Get to know us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="section-kicker">Our expertise</div><h2>Good moments,<br>beautifully considered.</h2></div>
+          <p class="section-intro">Whether you're celebrating someone special or bringing a team together, Curadelle helps make the experience feel considered from beginning to end.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <div class="service-number">01 / Gifting</div>
+            <h3>Gift Curation</h3>
+            <p>Thoughtfully selected gifts for meaningful moments, personal celebrations and the people who matter.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-number">02 / Corporate</div>
+            <h3>Corporate Gifting</h3>
+            <p>Considered gifting for professional relationships, appreciation and memorable brand experiences.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-number">03 / Experiences</div>
+            <h3>Corporate Events Planning</h3>
+            <p>Planning and coordination for corporate gatherings, with care given to the details that shape the experience.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section signature" id="signature">
+      <div class="container signature-grid">
+        <div class="product-art reveal" aria-label="Illustration representing the Igbèsí Ayé signature product">
+          <div class="book">IGBÈSÍ<br>AYÉ</div>
+        </div>
+        <div class="signature-copy reveal">
+          <div class="section-kicker">A Curadelle signature</div>
+          <h2>Introducing<br><em style="color:var(--gold-light)">Igbèsí Ayé.</em></h2>
+          <p>Meet Igbèsí Ayé, presented by Curadelle as its signature product. For product details, availability and pre-order enquiries, connect with the Curadelle team directly.</p>
+          <a class="button gold" href="https://www.instagram.com/curadelle_/" target="_blank" rel="noopener">Enquire about Igbèsí Ayé</a>
+          <div class="signature-note">A signature offering by Curadelle.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-kicker reveal">The Curadelle experience</div>
+        <h2 class="reveal">A simple way to<br>make it meaningful.</h2>
+        <div class="process-grid">
+          <article class="process-step reveal"><span>01</span><h3>Start a conversation</h3><p>Tell us what you're planning, who you're celebrating or what you have in mind.</p></article>
+          <article class="process-step reveal"><span>02</span><h3>Explore the possibilities</h3><p>We'll discuss your requirements and the details needed to shape the right experience.</p></article>
+          <article class="process-step reveal"><span>03</span><h3>Make the moment count</h3><p>Move forward with a thoughtful plan, with the important details considered along the way.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quote-section">
+      <div class="container reveal">
+        <div class="section-kicker">The excellence standard</div>
+        <blockquote>“A thoughtful gesture can say what words sometimes cannot.”</blockquote>
+        <p>Curadelle — Thoughtfulness in every detail</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container reveal">
+        <div class="section-kicker">Let's create something memorable</div>
+        <h2>Have a moment worth making exceptional?</h2>
+        <p>For gift curation, corporate events planning or Igbèsí Ayé pre-orders, start a conversation with Curadelle.</p>
+        <a class="button gold" href="https://www.instagram.com/curadelle_/" target="_blank" rel="noopener">Contact Curadelle</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <a href="#home" class="footer-brand">Curadelle</a>
+      <span>© <span id="year"></span> Curadelle. All rights reserved.</span>
+      <div class="social"><a href="https://www.instagram.com/curadelle_/" target="_blank" rel="noopener">Instagram ↗</a></div>
+    </div>
+  </footer>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
